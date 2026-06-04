@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Auth Page Layouts ─── */
+@layer components {
+  .auth-split-layout {
+    @apply flex min-h-screen w-full;
+  }
+
+  .auth-left-panel {
+    @apply hidden lg:flex lg:w-[55%] xl:w-[50%] relative overflow-hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  }
+
+  .auth-left-panel-blue {
+    @apply hidden lg:flex lg:w-[55%] xl:w-[50%] relative overflow-hidden;
+    background: linear-gradient(160deg, #1e3a5f 0%, #2563eb 40%, #4f46e5 70%, #6366f1 100%);
+  }
+
+  .auth-right-panel {
+    @apply flex-1 flex items-center justify-center p-6 sm:p-8 lg:p-12 bg-white;
+    min-height: 100vh;
+  }
+
+  .auth-card {
+    @apply w-full max-w-md;
+  }
+
+  /* Terminal mockup */
+  .terminal-mockup {
+    @apply rounded-xl overflow-hidden shadow-2xl border border-slate-700/50;
+    background: #1a1f2e;
+  }
+
+  .terminal-header {
+    @apply flex items-center gap-2 px-4 py-3 border-b border-slate-700/50;
+    background: #161b27;
+  }
+
+  .terminal-dot {
+    @apply w-3 h-3 rounded-full;
+  }
+
+  .terminal-dot-red { background: #ff5f57; }
+  .terminal-dot-yellow { background: #febc2e; }
+  .terminal-dot-green { background: #28c840; }
+
+  .terminal-row {
+    @apply flex items-center justify-between px-4 py-2.5 text-sm border-b border-slate-800/50;
+  }
+
+  /* Gradient button */
+  .btn-gradient {
+    @apply relative w-full py-3 px-6 rounded-xl text-white font-semibold text-sm 
+           flex items-center justify-center gap-2 transition-all duration-300
+           hover:shadow-lg hover:shadow-brand-500/25 active:scale-[0.98];
+    background: linear-gradient(135deg, #4f46e5, #6366f1, #818cf8);
+    background-size: 200% 200%;
+  }
+
+  .btn-gradient:hover {
+    background-position: 100% 0;
+  }
+
+  /* Input styling */
+  .auth-input {
+    @apply w-full pl-10 pr-4 py-3 rounded-xl text-sm transition-all duration-200
+           border border-slate-200 bg-slate-50/50 text-slate-900
+           placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500
+           hover:border-slate-300;
+  }
+
+  .auth-input-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 text-slate-400;
+  }
+
+  /* Social auth button */
+  .social-btn {
+    @apply flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium
+           border border-slate-200 bg-white text-slate-700
+           hover:bg-slate-50 hover:border-slate-300 
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  /* Feature card */
+  .feature-card {
+    @apply p-4 rounded-xl border border-slate-700/30 bg-slate-800/30 backdrop-blur-sm
+           hover:bg-slate-800/50 hover:border-slate-600/40 transition-all duration-300;
+  }
+
+  /* Badge */
+  .trust-badge {
+    @apply flex flex-col items-center gap-1 text-xs text-slate-400;
+  }
+
+  /* Glow effect */
+  .glow-ring {
+    @apply relative;
+  }
+
+  .glow-ring::before {
+    content: '';
+    @apply absolute -inset-1 rounded-full opacity-20 blur-xl;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+  }
+
+  /* Floating orbs for background decoration */
+  .auth-orb {
+    @apply absolute rounded-full opacity-10 blur-3xl;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+  }
+
+  /* Verification page */
+  .verification-card {
+    @apply w-full max-w-xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden;
+  }
+
+  .step-number {
+    @apply w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+  }
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
