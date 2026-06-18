@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Layers, ShieldCheck, Settings, Users } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import api from '../../services/api';
@@ -7,8 +7,12 @@ import SocialAuthButtons from '../../components/auth/SocialAuthButtons';
 import TrustBadges from '../../components/auth/TrustBadges';
 
 const AdminLoginPage: React.FC = () => {
-  const { login } = useAuthStore();
+  const { login, isAuthenticated, user } = useAuthStore();
   const navigate = useNavigate();
+
+  if (isAuthenticated && user?.role?.name === 'Admin') {
+    return <Navigate to="/admin" replace />;
+  }
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -38,7 +42,7 @@ const AdminLoginPage: React.FC = () => {
       }
 
       login(response.data.access_token, user);
-      navigate('/dashboard');
+      navigate('/admin');
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Invalid email or password');
     } finally {
@@ -59,7 +63,7 @@ const AdminLoginPage: React.FC = () => {
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/25">
               <Layers size={18} className="text-white" />
             </div>
-            <span className="text-white font-bold text-lg tracking-tight">ServiceDesk Pro</span>
+            <span className="text-white font-bold text-lg tracking-tight">EnterpriseDesk</span>
             <span className="ml-2 px-2 py-0.5 text-xs font-bold bg-brand-500/20 text-brand-300 rounded-md border border-brand-500/30 uppercase tracking-wider">
               Admin
             </span>

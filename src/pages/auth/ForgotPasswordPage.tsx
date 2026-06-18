@@ -83,7 +83,7 @@ const ForgotPasswordPage: React.FC = () => {
             <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center">
               <Layers size={16} className="text-white" />
             </div>
-            <span className="text-white font-bold text-sm tracking-tight">ServiceDesk Pro</span>
+            <span className="text-white font-bold text-sm tracking-tight">EnterpriseDesk</span>
           </div>
         </div>
       </div>

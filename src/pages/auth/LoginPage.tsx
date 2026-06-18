@@ -28,8 +28,9 @@ const LoginPage: React.FC = () => {
       const response = await api.post('/auth/login', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-      login(response.data.access_token, response.data.user);
-      navigate('/dashboard');
+      const loggedInUser = response.data.user;
+      login(response.data.access_token, loggedInUser);
+      navigate(loggedInUser.role?.name === 'Admin' ? '/admin' : '/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Invalid email or password');
     } finally {
@@ -51,7 +52,7 @@ const LoginPage: React.FC = () => {
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/25">
               <Layers size={18} className="text-white" />
             </div>
-            <span className="text-white font-bold text-lg tracking-tight">ServiceDesk Pro</span>
+            <span className="text-white font-bold text-lg tracking-tight">EnterpriseDesk</span>
           </div>
 
           {/* Terminal Mockup */}
@@ -61,7 +62,7 @@ const LoginPage: React.FC = () => {
                 <div className="terminal-dot terminal-dot-red" />
                 <div className="terminal-dot terminal-dot-yellow" />
                 <div className="terminal-dot terminal-dot-green" />
-                <span className="text-slate-400 text-xs ml-3 font-medium">ServiceDesk Pro — Dashboard</span>
+                <span className="text-slate-400 text-xs ml-3 font-medium">EnterpriseDesk — Dashboard</span>
               </div>
               <div className="divide-y divide-slate-800/50">
                 <div className="terminal-row">

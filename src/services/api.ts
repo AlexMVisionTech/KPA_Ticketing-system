@@ -8,8 +8,6 @@ const api = axios.create({
   },
 });
 
-// Ensure all URLs end with trailing slash to prevent 307 redirects
-// that strip the Authorization header
 api.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().token;
@@ -17,8 +15,13 @@ api.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
-    // Add trailing slash if missing (prevents 307 redirects)
-    if (config.url && !config.url.endsWith('/') && !config.url.includes('?')) {
+    // Add trailing slash ONLY to single-segment root paths (e.g. /tickets → /tickets/).
+    // Sub-paths like /dashboard/stats or /tickets/{id} already match their backend
+    // routes directly — adding a slash causes a 307 redirect, which strips the
+    // Authorization header when the browser follows it cross-origin (5173 → 8000).
+    const pathOnly = (config.url || '').split('?')[0];
+    const segments = pathOnly.split('/').filter(Boolean);
+    if (!pathOnly.endsWith('/') && segments.length <= 1) {
       config.url = config.url + '/';
     }
 

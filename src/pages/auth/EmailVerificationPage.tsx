@@ -25,7 +25,7 @@ const EmailVerificationPage: React.FC = () => {
         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/25">
           <Layers size={18} className="text-white" />
         </div>
-        <span className="text-slate-900 font-bold text-lg tracking-tight">ServiceDesk Pro</span>
+        <span className="text-slate-900 font-bold text-lg tracking-tight">EnterpriseDesk</span>
       </div>
 
       {/* Main Card */}

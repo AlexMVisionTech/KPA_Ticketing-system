@@ -446,7 +446,7 @@ const LeftPanel: React.FC = () => (
         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/25">
           <Layers size={18} className="text-white" />
         </div>
-        <span className="text-white font-bold text-lg tracking-tight">ServiceDesk Pro</span>
+        <span className="text-white font-bold text-lg tracking-tight">EnterpriseDesk</span>
       </div>
 
       {/* Ticket Lifecycle */}
@@ -483,7 +483,7 @@ const LeftPanel: React.FC = () => (
           </span>
         </h1>
         <p className="text-slate-400 text-sm leading-relaxed max-w-md">
-          Join 12,000+ organizations using ServiceDesk Pro to manage support operations.
+          Join 12,000+ organizations using EnterpriseDesk to manage support operations.
         </p>
       </div>
 
